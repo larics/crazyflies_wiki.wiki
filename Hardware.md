@@ -38,10 +38,14 @@ The Loco positioning system is a positioning system based on Ultra Wide Band (UW
 - upis pozicija manual
 
 ### Optitrack
-Optitrack is one of the motion capture systems, which uses IR cameras to detect the markers attached to the object that is tracked.
-- what it is
-- computer, IP, setup... single marker
-- 
+Optitrack is one of the motion capture systems, which uses IR cameras to detect the markers attached to the object that is tracked. Each object needs to have  reflective marker(s) in order to determine position and orientation of the object. You can find more info [here](link). 
+In a general setup each object needs to have unique arrangement of reflective markers, this is also possible to do on crazyflies. However due to their size, it is often used single marker setup, where then only position is obtained from optitrack, while orientation is filtered from other sensors on crazyflies (such as IMU, gyro...). 
+General setup contains of two laptops: one with the windows and Motive programme and the other one is Linux machine from which crazyflies are started. 
+-slika sheme našeg postava
+-objašnjenje
+-datastreaming pane iz Motivea
+-ROS2 paket motion capture
+-upute i linkovi...  
 
 
 
