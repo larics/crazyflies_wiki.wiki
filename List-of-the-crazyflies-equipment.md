@@ -28,3 +28,5 @@ Spare parts
 |![propellers-47-17-black-1024px](https://github.com/user-attachments/assets/48bbc513-5c98-4c06-b43f-79e378954b8c)||![4-x-7-mm-dc-motor-pack-for-crazyflie-2x](https://github.com/user-attachments/assets/e59019b1-2144-448e-9a1c-b716a35d7790)||![4-spare-crazyflie-motor-mounts-7-mm](https://github.com/user-attachments/assets/68743516-2af6-4275-9bd5-3e278fb76c1c)|
 | :-: | - | :-: | - | :-: |
 | Propellers (small R is for the counterclockwise direction)|  | Motors | | Motor mounts |
+
+Add link, AI deck jtags
