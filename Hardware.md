@@ -79,9 +79,9 @@ motion_capture.yaml  should have defined good ip address.
 ## Adding other decks
 ### AI deck - jlink, change the access point
 
-### multi ranging deck
-follow [these tutorials](https://imrclab.github.io/crazyswarm2/tutorials.html#vizualization-with-rviz2), topic /scan
+### Multi ranger deck
+Multi ranger deck contains 5 ToF sensor that measure distance up to 4 meters in 5 directions. It goes on the top of the crazyflie. To use it with python check the examples [here](https://github.com/bitcraze/crazyflie-lib-python/tree/master/examples/multiranger) or with crazyswarm2, check `/cf_x/scan` topic and follow [these tutorials] (https://imrclab.github.io/crazyswarm2/tutorials.html#vizualization-with-rviz2).
 
 ### LED deck
 LED deck contains 12 RGB LEDs, primarly it should be attached looking downwards, however then it couldn't be used with optical flow sensor. There is also [a hack](https://www.bitcraze.io/products/led-ring-deck/#development) how to remap the inputs of the LED deck so it can light up when it is on top. 
-To control the lights on LED deck, you can use [cfclient](https://www.bitcraze.io/documentation/repository/crazyflie-clients-python/master/userguides/userguide_client/flightcontrol_tab/) or you can do it from crazyswarm2 package by defining RGB combination fo the desired color [here](https://github.com/IMRCLab/crazyswarm2/blob/main/crazyflie/config/crazyflies.yaml#L97L101). 
+To control the lights on LED deck, you can use [cfclient](https://www.bitcraze.io/documentation/repository/crazyflie-clients-python/master/userguides/userguide_client/flightcontrol_tab/) or you can do it from crazyswarm2 package by defining RGB combination of the desired color [here](https://github.com/IMRCLab/crazyswarm2/blob/main/crazyflie/config/crazyflies.yaml#L97L101). 
