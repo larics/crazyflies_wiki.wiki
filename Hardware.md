@@ -70,4 +70,4 @@ motion_capture.yaml  should have defined good ip address.
 ### multi ranging deck
 ### LED deck
 LED deck contains 12 RGB LEDs, primarly it should be attached looking downwards, however then it couldn't be used with optical flow sensor. There is also [a hack](https://www.bitcraze.io/products/led-ring-deck/#development) how to remap the inputs of the LED deck so it can light up when it is on top. 
-To control the lights on LED deck, you can use [cfclient](https://www.bitcraze.io/documentation/repository/crazyflie-clients-python/master/userguides/userguide_client/flightcontrol_tab/) or you can do it from crazyswarm2 package by defining RGB combination fo the desired color [here] (https://github.com/IMRCLab/crazyswarm2/blob/main/crazyflie/config/crazyflies.yaml#L97L101). 
+To control the lights on LED deck, you can use [cfclient](https://www.bitcraze.io/documentation/repository/crazyflie-clients-python/master/userguides/userguide_client/flightcontrol_tab/) or you can do it from crazyswarm2 package by defining RGB combination fo the desired color [here](https://github.com/IMRCLab/crazyswarm2/blob/main/crazyflie/config/crazyflies.yaml#L97L101). 
