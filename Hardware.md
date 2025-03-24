@@ -9,19 +9,20 @@ Crazyflies communicate with a computer using Crazyradio (radio dongle) that work
 Crazyflie client (`cfclient`) is the default UI for controlling the Crazyflie, flashing firmware, setting parameters and logging data. For more info check this [link](https://www.bitcraze.io/documentation/repository/crazyflie-clients-python/master/userguides/userguide_client/). The crazyflie client can be started by typing the command: `cfclient` or `python3 -m cfclient.gui`.  It can be used to change the address of a crazyflie, check the battery status, update firmware...
 
 #### Changing the address
-To change the address of a crazyflie, follow the instructions [here](https://www.bitcraze.io/documentation/repository/crazyflie-clients-python/master/userguides/userguide_client/#firmware-configuration). It is recommended to use 2Mbit/s radio bandwidth, and if using different channels, they should be 2 channels apart at least . If two crazyflies are on the same channel they should have different radio address. Since crazyradio is working on the 2.4 GHz, the same as the wi-fi, there fore it is recommended to set the radio channel to 90 and above, in order to avoid interference with wi-fi.
+To change the address of a crazyflie, follow the instructions [here](https://www.bitcraze.io/documentation/repository/crazyflie-clients-python/master/userguides/userguide_client/#firmware-configuration). It is recommended to use 2Mbit/s radio bandwidth, and if using different channels, they should be 2 channels apart at least . If two crazyflies are on the same channel they should have different radio address. Since crazyradio is working on the 2.4 GHz, the same as the wi-fi, it is recommended to set the radio channel to 90 and above, in order to avoid interference with wi-fi.
 
 #### Joystick control
-After starting the cfclient and connecting to one of the crazyflies you can setup the joystick following the instructions on this [link](https://www.bitcraze.io/documentation/repository/crazyflie-clients-python/master/userguides/userguide_client/#input-devices). Crazyflies can be controlled with joystick without any deck on it, however it cannot hold the height and hover. It is better to add optical flow deck this will enable holding the altitude (hovering) and the assist mode dropdown menu in the cfclient should be set to `Hover`. 
+After starting the cfclient and connecting to one of the crazyflies you can setup the joystick following the instructions on this [link](https://www.bitcraze.io/documentation/repository/crazyflie-clients-python/master/userguides/userguide_client/#input-devices). Crazyflies can be controlled with joystick without any deck on it, however it cannot hold the height and hover. It is better to add optical flow deck which will enable holding the altitude (hovering). For this, assist mode dropdown menu in the cfclient should be set to `Hover`. 
 
 ![Crazyflies-cfclient](https://github.com/user-attachments/assets/5d9fbad4-358a-4dc5-81d1-60db4d814f49)
 
 One of the example mappings for a joystick is shown in the image below:
 ![Crazyflies - joystick control](https://github.com/user-attachments/assets/8a79888e-8bbe-4c84-a057-2b13d5e96ae1)
 
-For a crazyflies with optical flow to hover, the assisted mode button should be pressed during the flight, in order to hold the altitude. 
+For crazyflies with optical flow to hover, the assisted mode button should be pressed during the flight, in order to hold the altitude. 
+
 ### Charging crazyflies
-Crazyflies have attached a small 250 mAh battery. Usually, with a full battery, the UAV has a flight time of approx. 7 minutes. However, this time can significantly reduce if there are additional decks on it. The full battery is around 4.1 V, and you shouldn't start flying if it falls below 3.7 V. These voltages are measured when the UAV is landed, during the flight it is normal that voltage drops up to 3.2. If it falls below 3.1V please land the UAV and replace the battery. You can check the battery in `cfclient`. Batteries can be charged while they are plugged in the crazyflies, by connecting the crazyflies to laptop with USB-microUSB and the crazyflie should be on. You can also replace the batteries, connect the empty ones to the charger. This way you can charge multiple batteries in paralel by connecting the charges in the USB-hub.
+Crazyflies have attached a small 250 mAh battery. Usually, with a full battery, the UAV has a flight time of approx. 7 minutes. However, this time can significantly reduce if there are additional decks on it. The full battery is around 4.1 V, and you shouldn't start flying if it falls below 3.7 V. These voltages are measured when the UAV is landed, during the flight it is normal that voltage drops up to 3.2. If it falls below 3.1V please land the UAV and replace the battery. You can check the battery in `cfclient`. Batteries can be charged while crazyflies are connected to the USB into laptop/PC and it is on. You can also replace the battery, connect the empty ones to the charger. This way you can charge multiple batteries in parallel by connecting the charges in the USB-hub.
 
 ## Setting up and working with positioning systems
 It is possible to fly in different localization systems with crazyflies. The detailed overview of positioning systems is [here](https://www.bitcraze.io/documentation/system/positioning/)
@@ -40,13 +41,27 @@ The Loco positioning system is a positioning system based on Ultra Wide Band (UW
 ### Optitrack
 Optitrack is one of the motion capture systems, which uses IR cameras to detect the markers attached to the object that is tracked. Each object needs to have  reflective marker(s) in order to determine position and orientation of the object. You can find more info [here](link). 
 In a general setup each object needs to have unique arrangement of reflective markers, this is also possible to do on crazyflies. However due to their size, it is often used single marker setup, where then only position is obtained from optitrack, while orientation is filtered from other sensors on crazyflies (such as IMU, gyro...). 
-General setup contains of two laptops: one with the windows and Motive programme and the other one is Linux machine from which crazyflies are started. 
--slika sheme našeg postava
--objašnjenje
--datastreaming pane iz Motivea
--ROS2 paket motion capture
--upute i linkovi...  
 
+General setup contains of two laptops: 
+* one with the windows and Motive programme 
+* other one is Linux machine from which crazyflies are started. 
+
+Other equipment includes:
+* POE switch 
+* router
+* min. 4 optitrack cameras
+* long ethernet cables
+* short ethernet cables
+* tripods
+
+Optitrack cameras are powered over the ethernet, this is why it is important that we use POE switch. Alll 4 cameras should be connected to thi switch, alongside the uplink cable that transfers the data to windows laptop with turned on motive software. ... dio iz onog optitrack + slika data streaming panea. The scheme is in the image below
+
+Router should be connected to the switch and linux laptop. 
+You can check whether the pose is coming from /posses - it is how it is updated
+motion_capture_tracking
+
+When using crazyswarm2 package depending on the type of crazyflies that is defined in crazyflies.yaml. mocap should be set to true (link to example)
+motion_capture.yaml  should have defined good ip address. 
 
 
 
@@ -54,3 +69,5 @@ General setup contains of two laptops: one with the windows and Motive programme
 ### AI deck - jlink, change the access point
 ### multi ranging deck
 ### LED deck
+LED deck contains 12 RGB LEDs, primarly it should be attached looking downwards, however then it couldn't be used with optical flow sensor. There is also [a hack](https://www.bitcraze.io/products/led-ring-deck/#development) how to remap the inputs of the LED deck so it can light up when it is on top. 
+To control the lights on LED deck, you can use [cfclient](https://www.bitcraze.io/documentation/repository/crazyflie-clients-python/master/userguides/userguide_client/flightcontrol_tab/) or you can do it from crazyswarm2 package by defining RGB combination fo the desired color [here] (https://github.com/IMRCLab/crazyswarm2/blob/main/crazyflie/config/crazyflies.yaml#L97L101). 
