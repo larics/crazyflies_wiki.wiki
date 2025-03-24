@@ -43,7 +43,7 @@ Optitrack is one of the motion capture systems, which uses IR cameras to detect 
 In a general setup each object needs to have unique arrangement of reflective markers, this is also possible to do on crazyflies. However due to their size, it is often used single marker setup, where then only position is obtained from optitrack, while orientation is filtered from other sensors on crazyflies (such as IMU, gyro...). 
 
 General setup contains of two laptops: 
-* one with the windows and Motive programme 
+* one with the windows and Motive programme with hardware (USB) key
 * other one is Linux machine from which crazyflies are started. 
 
 Other equipment includes:
@@ -54,11 +54,22 @@ Other equipment includes:
 * short ethernet cables
 * tripods
 
-Optitrack cameras are powered over the ethernet, this is why it is important that we use POE switch. Alll 4 cameras should be connected to thi switch, alongside the uplink cable that transfers the data to windows laptop with turned on motive software. ... dio iz onog optitrack + slika data streaming panea. The scheme is in the image below
+
+#### Optitrack/Motive setup 
+Optitrack cameras are powered over the ethernet, this is why it is important that we use POE switch. All 4 cameras should be connected to this switch, alongside the uplink cable that transfers the data to windows laptop with Motive software installed. Motive software serves to connect to the Optitrack system, it is necessary to install it (version depends on the hardware key, currently we have is Motive 2.2.0.).
+
+When Motive software is on, several steps need to done: 
+1. Calibrate
+2. Setup the data streaming pane
+3. About rigid bodies
+
+
+
 
 Router should be connected to the switch and linux laptop. 
 You can check whether the pose is coming from /posses - it is how it is updated
 motion_capture_tracking
+![optitrack_scheme](https://github.com/user-attachments/assets/acae8547-fd55-4e56-b099-1a4cada11b67)
 
 When using crazyswarm2 package depending on the type of crazyflies that is defined in crazyflies.yaml. mocap should be set to true (link to example)
 motion_capture.yaml  should have defined good ip address. 
