@@ -77,7 +77,14 @@ motion_capture.yaml  should have defined good ip address.
 
 
 ## Adding other decks
-### AI deck - jlink, change the access point
+### AI deck 
+AI deck can be mounted on top or bottom of the crazyflie. It has a monochrome camera on it, wi-fi module and a small processor on it. Monochrome camera module can be replaced by RGB camera module([tutorial]https://www.bitcraze.io/documentation/repository/aideck-gap8-examples/master/guides/camera-replace/). 
+-Monochrome camera image example, colored camera example
+
+To start working with AI deck you can follow fthis tutorial](https://www.bitcraze.io/documentation/repository/aideck-gap8-examples/master/guides/camera-replace/). You will also need JTAG adapter and JTAG programmer. When you get to this command: 
+`docker run --rm -it -v $PWD:/module/ --device /dev/ttyUSB0 --privileged -P bitcraze/aideck /bin/bash -c 'export GAPY_OPENOCD_CABLE=interface/ftdi/olimex-arm-usb-tiny-h.cfg; source /gap_sdk/configs/ai_deck.sh; cd /module/;  make all image flash'` change the interface `ftdi/olimex-arm-usb-tiny-h.cfg` to `jlink.cfg`, because we have j-link based programmer. 
+
+Originally AI deck acts as an access point. This means that it creates its own wi-fi. This can be changed in kbuild's menuconfig by following [this tutorial](https://www.bitcraze.io/documentation/repository/aideck-gap8-examples/master/examples/wifi-streamer/#setup-the-wifi-via-the-crazyflie-firmware) and checking [this answer](https://github.com/orgs/bitcraze/discussions/1055#discussioncomment-7811855) in discussion. 
 
 ### Multi ranger deck
 Multi ranger deck contains 5 ToF sensor that measure distance up to 4 meters in 5 directions. It goes on the top of the crazyflie. To use it with python check the examples [here](https://github.com/bitcraze/crazyflie-lib-python/tree/master/examples/multiranger) or with crazyswarm2, check `/cf_x/scan` topic and follow [these tutorials] (https://imrclab.github.io/crazyswarm2/tutorials.html#vizualization-with-rviz2).
