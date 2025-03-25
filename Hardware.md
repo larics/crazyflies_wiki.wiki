@@ -43,12 +43,13 @@ Optitrack is one of the motion capture systems, which uses IR cameras to detect 
 In a general setup each object needs to have unique arrangement of reflective markers, this is also possible to do on crazyflies. However due to their size, it is often used single marker setup, where then only position is obtained from optitrack, while orientation is filtered from other sensors on crazyflies (such as IMU, gyro...). 
 
 General setup contains of two laptops: 
-* one with the windows and Motive programme with hardware (USB) key
+* one with the Windows and Motive programme with hardware (USB) key
 * other one is Linux machine from which crazyflies are started. 
 
 Other equipment includes:
-* POE switch 
+* Power Over the Ethernet (POE) switch 
 * router
+* hardware key
 * min. 4 optitrack cameras
 * long ethernet cables
 * short ethernet cables
@@ -56,38 +57,33 @@ Other equipment includes:
 
 
 #### Optitrack/Motive setup 
-Optitrack cameras are powered over the ethernet, this is why it is important that we use POE switch. All 4 cameras should be connected to this switch, alongside the uplink cable that transfers the data to windows laptop with Motive software installed. Motive software serves to connect to the Optitrack system, it is necessary to install it (version depends on the hardware key, currently we have is Motive 2.2.0.).
+Optitrack cameras are powered over the ethernet, this is why it is important that we use POE switch. All cameras should be connected to this switch, alongside the uplink cable that transfers the data to windows laptop with Motive software installed. Motive software serves to connect to the Optitrack system and get the data from cameras, it is necessary to install it (version depends on the hardware key, currently we have is Motive 2.2.0.) and insert hardware key. Router should be connected to the switch and linux laptop.Check the scheme below [optitrack_scheme](https://github.com/user-attachments/assets/acae8547-fd55-4e56-b099-1a4cada11b67)
 
+*Windows laptop*
 When Motive software is on, several steps need to done: 
-1. Calibrate
-2. Setup the data streaming pane
-3. About rigid bodies
+1. Calibration
 
+2. Setup the data streaming pane similar to the image below. You should mind that in local interface field is the IP address of this laptop in the local net. Also Up Axis should be set to Z Up, Transmission type should be Multicast.  
 
+3. Usually when flying or moving a robot in optitrack we combine visible markers attached to the body in unique pattern into a rigid body frame (by selecting visible markers, right click, create rigid body). However, crazyflies are to small UAVs to create differentiable unique pattern for each of them. This is why we attach one big marker and we use single marker setup.
 
-
-Router should be connected to the switch and linux laptop. 
-You can check whether the pose is coming from /posses - it is how it is updated
-motion_capture_tracking
-![optitrack_scheme](https://github.com/user-attachments/assets/acae8547-fd55-4e56-b099-1a4cada11b67)
-
-When using crazyswarm2 package depending on the type of crazyflies that is defined in crazyflies.yaml. mocap should be set to true (link to example)
-motion_capture.yaml  should have defined good ip address. 
-
+*Linux laptop*
+To receive data on laptop you should have locally installed and set up [NatNetSDK](https://github.com/whoenig/NatNetSDKCrossplatform). In the dockerfile, there is already cloned [Motion Capture Tracking ](https://github.com/IMRCLab/motion_capture_tracking) ROS 2 package. If using only this package (without crazyswarm2) to receive poses, you should set [here](https://github.com/IMRCLab/motion_capture_tracking/blob/35adc3e1b10ca879d8dbcc62d1dab93819705f1d/motion_capture_tracking/config/cfg.yaml#L6) the right IP address from data streaming pane. And the data should come to topic `/poses`. If you are using Crazyswarm2, in the launch.py file this package is automatically started (mocap parameter should be set to True). The good IP address should be set [here](https://github.com/IMRCLab/crazyswarm2/blob/f0f914657e14efbc6580229d171d4cdf76a3385e/crazyflie/config/motion_capture.yaml#L6). Keep in mind that when using crazyswarm2 package depending on the type of crazyflies that is defined in crazyflies.yaml. mocap should be set to true (link to example)
 
 
 ## Adding other decks
 ### AI deck 
-AI deck can be mounted on top or bottom of the crazyflie. It has a monochrome camera on it, wi-fi module and a small processor on it. Monochrome camera module can be replaced by RGB camera module([tutorial]https://www.bitcraze.io/documentation/repository/aideck-gap8-examples/master/guides/camera-replace/). 
+AI deck can be mounted on top or bottom of the crazyflie. It has a monochrome camera on it, wi-fi module and a small processor on it. Monochrome camera module can be replaced by RGB camera module [tutorial](https://www.bitcraze.io/documentation/repository/aideck-gap8-examples/master/guides/camera-replace/). 
 -Monochrome camera image example, colored camera example
 
-To start working with AI deck you can follow fthis tutorial](https://www.bitcraze.io/documentation/repository/aideck-gap8-examples/master/guides/camera-replace/). You will also need JTAG adapter and JTAG programmer. When you get to this command: 
+To start working with AI deck you can follow [this tutorial](https://www.bitcraze.io/documentation/repository/aideck-gap8-examples/master/guides/camera-replace/). You will also need JTAG adapter and JTAG programmer. When you get to this command: 
 `docker run --rm -it -v $PWD:/module/ --device /dev/ttyUSB0 --privileged -P bitcraze/aideck /bin/bash -c 'export GAPY_OPENOCD_CABLE=interface/ftdi/olimex-arm-usb-tiny-h.cfg; source /gap_sdk/configs/ai_deck.sh; cd /module/;  make all image flash'` change the interface `ftdi/olimex-arm-usb-tiny-h.cfg` to `jlink.cfg`, because we have j-link based programmer. 
 
-Originally AI deck acts as an access point. This means that it creates its own wi-fi. This can be changed in kbuild's menuconfig by following [this tutorial](https://www.bitcraze.io/documentation/repository/aideck-gap8-examples/master/examples/wifi-streamer/#setup-the-wifi-via-the-crazyflie-firmware) and checking [this answer](https://github.com/orgs/bitcraze/discussions/1055#discussioncomment-7811855) in discussion. 
+Originally AI deck acts as an access point. This means that it creates its own wi-fi. This can be changed in kbuild's menuconfig by following 
+ [this tutorial](https://www.bitcraze.io/documentation/repository/aideck-gap8-examples/master/examples/wifi-streamer/#setup-the-wifi-via-the-crazyflie-firmware) and checking [this answer](https://github.com/orgs/bitcraze/discussions/1055#discussioncomment-7811855) in discussion. 
 
 ### Multi ranger deck
-Multi ranger deck contains 5 ToF sensor that measure distance up to 4 meters in 5 directions. It goes on the top of the crazyflie. To use it with python check the examples [here](https://github.com/bitcraze/crazyflie-lib-python/tree/master/examples/multiranger) or with crazyswarm2, check `/cf_x/scan` topic and follow [these tutorials] (https://imrclab.github.io/crazyswarm2/tutorials.html#vizualization-with-rviz2).
+Multi ranger deck contains 5 ToF sensor that measure distance up to 4 meters in 5 directions. It goes on the top of the crazyflie. To use it with python check the examples [here](https://github.com/bitcraze/crazyflie-lib-python/tree/master/examples/multiranger) or with crazyswarm2, check `/cf_x/scan` topic and follow [these tutorials](https://imrclab.github.io/crazyswarm2/tutorials.html#vizualization-with-rviz2).
 
 ### LED deck
 LED deck contains 12 RGB LEDs, primarly it should be attached looking downwards, however then it couldn't be used with optical flow sensor. There is also [a hack](https://www.bitcraze.io/products/led-ring-deck/#development) how to remap the inputs of the LED deck so it can light up when it is on top. 
