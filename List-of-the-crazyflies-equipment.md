@@ -29,4 +29,9 @@ Spare parts
 | :-: | - | :-: | - | :-: |
 | Propellers (small R is for the counterclockwise direction)|  | Motors | | Motor mounts |
 
+AI deck programming equipment
+|![109546405-40](https://github.com/user-attachments/assets/df7b180b-790f-4348-b066-42e83990de99)|![ARM-JTAG-20-10](https://github.com/user-attachments/assets/50050517-7915-4755-90ab-d9868ef96ca3)|
+| :-: | :-: |
+| J-link programmer | JTAG Adapter|
+
 Add link, AI deck jtags
