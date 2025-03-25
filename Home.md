@@ -13,7 +13,7 @@ Good sources of information are:
 * [crazyswarm 2](https://imrclab.github.io/crazyswarm2/) ROS 2 package page
 * [CrazySim](https://github.com/gtfactslab/CrazySim) and issue page
 
-# students projects: 
+# student projects
 * Formation changes (choreography) in different localization systems: loco positioning and optitrack [video](link to video)
 * Consensus based formation control (Multi Robot Systems course - project) [video](link to video)
 * Inspection trajectory for a small UAV [video](link to video)
