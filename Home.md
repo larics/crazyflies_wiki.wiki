@@ -1,12 +1,19 @@
 # crazyflies_wiki
 
-This wiki serves as a source of information about crazyflies bundle we use in LARICS Laboratory to students and researchers. It contains overview of students' projects with crazyflies and instructions on how to use the belonging equipment in the lab alongside the:  
-* [docker](https://github.com/larics/docker_files/tree/master/ros2/ros2-humble/crazyflies-sitl) with CrazySim SITL and crazyswarm2 ROS2 package. Ubuntu 22.04. and ROS2 Humble based with ros1 bridge option
-* [docker](https://github.com/larics/docker_files/tree/master/ros2/ros2-jazzy/crazyflies) with the latest crazyflies-firmware, cfclient and crazyswarm2 ROS2 package to communicate with or to deploy your code on the real crazyflies. Ubuntu 24.04. and ROS2 Jazzy based
+This wiki serves as a resource for students and researchers at the LARICS Laboratory, providing information about the Crazyflie bundle we use. It includes an overview of student projects involving Crazyflies and detailed instructions on how to use the lab equipment.
+In addition to hardware-related information, the wiki also provides two Dockerfiles with all the necessary software: 
+* [docker](https://github.com/larics/docker_files/tree/master/ros2/ros2-humble/crazyflies-sitl) containing CrazySim SITL and the Crazyswarm2 ROS 2 package. It is based on Ubuntu 22.04 and ROS 2 Humble, with an optional ROS 1 bridge.
+* [docker](https://github.com/larics/docker_files/tree/master/ros2/ros2-jazzy/crazyflies) featuring the latest Crazyflie firmware, cfclient, and the Crazyswarm2 ROS 2 package for communicating with or deploying code to real Crazyflies. It is based on Ubuntu 24.04 and ROS 2 Jazzy.
 
-Wiki serves da ne zamijeni skroz izvore informacija već da okupi na jednom mjestu sve probleme koje smo imali, kako ih se riješilo, lakše snalaženje i preusmjeravanje na druge značajne izvore. If there are any problems regarding info on this page, some mistakes are made, or just want to offer a solution to some problems, please open an issue or start a discussion. If you are too shy, you can send an e-mail to marijana.peti@fer.hr. :) 
+The Wiki is not meant to replace original sources of information but rather to gather all the issues we've encountered, how they were resolved, and provide easier navigation and redirection to other important sources. If you notice any issues with the information on this page, find any mistakes, or want to suggest a solution, feel free to open an issue or start a discussion. If you’re feeling shy, you can also send an email to marijana.peti@fer.hr. :)
 
-# students' projects: 
+Good sources of information are: 
+* [bitcraze discussion page](https://github.com/orgs/bitcraze/discussions) on git
+* [bitcraze documentation page](https://www.bitcraze.io/documentation/start/)
+* [crazyswarm 2](https://imrclab.github.io/crazyswarm2/) ROS 2 package page
+* [CrazySim](https://github.com/gtfactslab/CrazySim) and issue page
+
+# students projects: 
 * Formation changes (choreography) in different localization systems: loco positioning and optitrack [video](link to video)
 * Consensus based formation control (Multi Robot Systems course - project) [video](link to video)
 * Inspection trajectory for a small UAV [video](link to video)
