@@ -20,17 +20,17 @@ Loco positioning system:
 * you need  the 4x tripods
 
 Equipment for transferable optitrack arena:
-|![images](https://github.com/user-attachments/assets/d632b541-b44b-470d-b412-8c321890e185)||![cullmann-flexx-tabletop-set-komplet-cros-4007134420601_1](https://github.com/user-attachments/assets/48150a0d-dc89-434c-9fb0-4dfd578d5f0d)||![standFloor](https://github.com/user-attachments/assets/daecc4f0-d363-4129-b76c-9e8f02b1be12)||<ul><li>POE switch</li><li>router</li><li>USB optitrack key</li><li>long ethernet cables</li></ul>|
+|![images](https://github.com/user-attachments/assets/d632b541-b44b-470d-b412-8c321890e185)||![cullmann-flexx-tabletop-set-komplet-cros-4007134420601_1_small](https://github.com/user-attachments/assets/1108a60e-6277-4616-8351-c8e8796b6b91)||![standFloor](https://github.com/user-attachments/assets/daecc4f0-d363-4129-b76c-9e8f02b1be12)||<ul><li>POE switch</li><li>router</li><li>USB optitrack key</li><li>long ethernet cables</li></ul>|
 | :-: | - | :-: | - | :-: |- | :-: |
 | Min 4x Optitrack cameras |  | Min 4x Optitrack camera holders | | Min 4x tripods  |
 
 Spare parts
-|![propellers-47-17-black-1024px](https://github.com/user-attachments/assets/48bbc513-5c98-4c06-b43f-79e378954b8c)||![4-x-7-mm-dc-motor-pack-for-crazyflie-2x](https://github.com/user-attachments/assets/e59019b1-2144-448e-9a1c-b716a35d7790)||![4-spare-crazyflie-motor-mounts-7-mm](https://github.com/user-attachments/assets/68743516-2af6-4275-9bd5-3e278fb76c1c)|
+|![propellers-47-17-black-1024px:small](https://github.com/user-attachments/assets/026f124a-7246-41a5-9d3f-67a1f527944c)||![4-x-7-mm-dc-motor-pack-for-crazyflie-2x](https://github.com/user-attachments/assets/e59019b1-2144-448e-9a1c-b716a35d7790)||![4-spare-crazyflie-motor-mounts-7-mm](https://github.com/user-attachments/assets/68743516-2af6-4275-9bd5-3e278fb76c1c)|
 | :-: | - | :-: | - | :-: |
 | Propellers (small R is for the counterclockwise direction)|  | Motors | | Motor mounts |
 
 AI deck programming equipment
-|![109546405-40](https://github.com/user-attachments/assets/df7b180b-790f-4348-b066-42e83990de99)|![ARM-JTAG-20-10](https://github.com/user-attachments/assets/50050517-7915-4755-90ab-d9868ef96ca3)|
+|![109546405-40 (1)](https://github.com/user-attachments/assets/08878806-070f-401c-a272-9284f53f7128)|![ARM-JTAG-20-10](https://github.com/user-attachments/assets/50050517-7915-4755-90ab-d9868ef96ca3)|
 | :-: | :-: |
 | J-link programmer | JTAG Adapter|
 
