@@ -57,7 +57,10 @@ Other equipment includes:
 
 
 #### Optitrack/Motive setup 
-Optitrack cameras are powered over the ethernet, this is why it is important that we use POE switch. All cameras should be connected to this switch, alongside the uplink cable that transfers the data to windows laptop with Motive software installed. Motive software serves to connect to the Optitrack system and get the data from cameras, it is necessary to install it (version depends on the hardware key, currently we have is Motive 2.2.0.) and insert hardware key. Router should be connected to the switch and linux laptop.Check the scheme below [optitrack_scheme](https://github.com/user-attachments/assets/acae8547-fd55-4e56-b099-1a4cada11b67)
+Optitrack cameras are powered over the ethernet, this is why it is important that we use POE switch. All cameras should be connected to this switch, alongside the uplink cable that transfers the data to windows laptop with Motive software installed. Motive software serves to connect to the Optitrack system and get the data from cameras, it is necessary to install it (version depends on the hardware key, currently we have is Motive 2.2.0.) and insert hardware key. Router should be connected to the switch and linux laptop.Check the scheme below.
+
+
+![optitrack_scheme](https://github.com/user-attachments/assets/acae8547-fd55-4e56-b099-1a4cada11b67)
 
 *Windows laptop*
 When Motive software is on, several steps need to done: 
