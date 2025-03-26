@@ -62,19 +62,27 @@ Optitrack cameras are powered over the ethernet, this is why it is important tha
 
 ![optitrack_scheme](https://github.com/user-attachments/assets/acae8547-fd55-4e56-b099-1a4cada11b67)
 
-*Windows laptop*
+**Windows laptop**
 When Motive software is on, several steps need to done: 
 1. Calibration
+To do a calibration of the system, please follow the instructions as described [here](https://docs.optitrack.com/motive/calibration).  
 
 2. Setup the data streaming pane similar to the image below. You should mind that in local interface field is the IP address of this laptop in the local net. Also Up Axis should be set to Z Up, Transmission type should be Multicast.  
+*Missing the image of data streaming setup*
 
 3. Usually when flying or moving a robot in optitrack we combine visible markers attached to the body in unique pattern into a rigid body frame (by selecting visible markers, right click, create rigid body). However, crazyflies are to small UAVs to create differentiable unique pattern for each of them. This is why we attach one big marker and we use single marker setup.
+*Missing the image of a crazyflie with single marker setup*
 
-*Linux laptop*
+**Linux laptop**
 To receive data on laptop you should have locally installed and set up [NatNetSDK](https://github.com/whoenig/NatNetSDKCrossplatform). In the dockerfile, there is already cloned [Motion Capture Tracking ](https://github.com/IMRCLab/motion_capture_tracking) ROS 2 package. If using only this package (without crazyswarm2) to receive poses, you should set [here](https://github.com/IMRCLab/motion_capture_tracking/blob/35adc3e1b10ca879d8dbcc62d1dab93819705f1d/motion_capture_tracking/config/cfg.yaml#L6) the right IP address from data streaming pane. And the data should come to topic `/poses`. If you are using Crazyswarm2, in the launch.py file this package is automatically started (mocap parameter should be set to True). The good IP address should be set [here](https://github.com/IMRCLab/crazyswarm2/blob/f0f914657e14efbc6580229d171d4cdf76a3385e/crazyflie/config/motion_capture.yaml#L6). Keep in mind that when using crazyswarm2 package depending on the type of crazyflies that is defined in crazyflies.yaml. mocap should be set to true (link to example)
 
 
 ## Adding other decks
+When using different decks on the crazyflie at tahe same time, please keep in mind that some combinations of decks are not compatible. For more info check [this site](https://www.bitcraze.io/documentation/system/platform/cf2-expansiondecks/). Below is a compatibility table, taken from [this link](https://www.bitcraze.io/documentation/system/platform/cf2-expansiondecks/#deck---deck).  There are some workarounds, for example if you want use flow deck and LED ring, here are [example 1](https://www.hackster.io/krichardsson/light-paint-with-a-drone-d050af) and [example 2](https://wiki.bitcraze.io/misc:hacks:topleddeck) for this.
+![Screenshot from 2025-01-03 10-03-50](https://github.com/user-attachments/assets/731716fb-713b-4eed-9537-a3931ab02905)
+
+
+
 ### AI deck 
 AI deck can be mounted on top or bottom of the crazyflie. It has a monochrome camera on it, wi-fi module and a small processor on it. Monochrome camera module can be replaced by RGB camera module [tutorial](https://www.bitcraze.io/documentation/repository/aideck-gap8-examples/master/guides/camera-replace/). 
 -Monochrome camera image example, colored camera example
