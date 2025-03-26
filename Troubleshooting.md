@@ -1,10 +1,12 @@
-1. **Crazyflies are disconnecting all the time.** This is a common thing that happens when the radio dongle tries to connect to several Crazyflies at the same time.
+## **Crazyflies are disconnecting all the time.** 
+This is a common thing that happens when the radio dongle tries to connect to several Crazyflies at the same time.
  * Try running *start.sh* a couple of times.
  *Check whether this Crazyflie can connect to *cfclient*.
  *Try turning it off and on. This can sometimes do the trick.
  * Additional solution would be adding more dongles and connecting ecah to its own dongle, howeveer according to documentation, crazyradio should be able to connect to several crazyflies. 
 
-2. **Crazyflies act crazy** Who would tell!? :)  There are a couple of possible reasons why:
+## **Crazyflies act crazy** 
+Who would tell!? :)  There are a couple of possible reasons why:
 * Check the velocity input. Because of the small flight area, limit the velocity reference to 1 m/s. With anything below 1, Crazyflies should act just right.
 * If the propellers are damaged or they are falling out or can easily get off the shaft of the motor, replace them with unused ones.
 * Try to control the Crazyflie via *cfclient*.
