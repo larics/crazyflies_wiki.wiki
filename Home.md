@@ -14,8 +14,8 @@ Good sources of information are:
 * [CrazySim](https://github.com/gtfactslab/CrazySim) and issue page
 
 # student projects
-* Formation changes (choreography) in different localization systems: loco positioning and optitrack [video](link to video)
-* Consensus based formation control (Multi Robot Systems course - project) [video](link to video)
-* Inspection trajectory for a small UAV [video](link to video)
-* Navigation of the UAV in 3D space using semantics [video-simulation](link to video), [video-experiments](link to video)
+* Formation changes (choreography) in different localization systems: loco positioning and optitrack [video](https://drive.google.com/file/d/1X7wxpTr6UWC7u07TG_94RDFFTxObwAZJ/view?usp=drive_link)
+* Consensus based formation control (Multi Robot Systems course - project) [video](https://drive.google.com/file/d/1bUUvR3n9ycTwL_q5He12KLTkmonYxPoD/view?usp=drive_link)
+* Inspection trajectory for a small UAV [video](https://drive.google.com/file/d/1bkZak1GkqrQqVgJr9ZSTZfkT-LOBZrXg/view?usp=drive_link)
+* Navigation of the UAV in 3D space using semantics [video-simulation](link to video), [video-experiments](https://drive.google.com/file/d/1_y6wa3R1WU3Mc677C_vTZbM9OicKFszF/view?usp=drive_link)
 
