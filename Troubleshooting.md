@@ -1,7 +1,7 @@
 ## **Crazyflies are disconnecting all the time.**
 This is a common thing that happens when the radio dongle tries to connect to several Crazyflies at the same time.
  * Try running `start.sh` a couple of times.
- * Check whether this Crazyflie can connect to `cfclient`.
+ * Check whether this Crazyflie can connect to `cfclient` and check the console tag if there is some failure with the deck on it.
  * Try turning it off and on. This can sometimes do the trick.
  * An additional solution would be adding more dongles and connecting each to its own dongle; however, according to documentation, Crazyradio should be able to connect to several Crazyflies.
 
