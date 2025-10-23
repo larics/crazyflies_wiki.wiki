@@ -17,8 +17,7 @@ Good sources of information are:
 * Formation changes (choreography) in different localization systems: loco positioning and optitrack - [video](https://drive.google.com/file/d/1X7wxpTr6UWC7u07TG_94RDFFTxObwAZJ/view?usp=drive_link)
 * Consensus based formation control (Multi Robot Systems course - project) - [video](https://drive.google.com/file/d/1bUUvR3n9ycTwL_q5He12KLTkmonYxPoD/view?usp=drive_link)
 * Inspection trajectory for a small UAV - [video](https://drive.google.com/file/d/1bkZak1GkqrQqVgJr9ZSTZfkT-LOBZrXg/view?usp=drive_link)
-* Navigation of the UAV in 3D space using semantics - [video-simulation](link to video), [video-experiments](https://drive.google.com/file/d/1_y6wa3R1WU3Mc677C_vTZbM9OicKFszF/view?usp=drive_link)
-<!-- TODO: add link to video -->
+* Navigation of the UAV in 3D space using semantics - [video-simulation](link to video), [video-experiments](https://drive.google.com/file/d/1_y6wa3R1WU3Mc677C_vTZbM9OicKFszF/view?usp=drive_link) <!-- TODO: add link to video -->
 * Crazyflie following the reference point - <!-- TODO: add link to video -->
 * Crazyflie repeating the movement - <!-- TODO: add link to video -->
 
