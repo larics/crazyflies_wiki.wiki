@@ -91,7 +91,7 @@ When using different decks on the Crazyflie at the same time, please keep in min
 AI deck can be mounted on top or bottom of the crazyflie. It has a monochrome camera, Wi-Fi module and a small processor on it. The monochrome camera module can be replaced by an RGB camera module ([tutorial](https://www.bitcraze.io/documentation/repository/aideck-gap8-examples/master/guides/camera-replace/)).
 <!-- TODO: Monochrome camera image example, colored camera example -->
 
-To start working with the AI deck, you can follow [this tutorial](https://www.bitcraze.io/documentation/repository/aideck-gap8-examples/master/guides/camera-replace/). You will also need a JTAG adapter and JTAG programmer. When you get to this command:
+To start working with the AI deck, you can follow [this tutorial](https://www.bitcraze.io/documentation/tutorials/getting-started-with-aideck/). You will also need a JTAG adapter and JTAG programmer. When you get to this command:
 
 ```
 docker run --rm -it -v $PWD:/module/ --device /dev/ttyUSB0 --privileged -P bitcraze/aideck /bin/bash -c 'export GAPY_OPENOCD_CABLE=interface/ftdi/olimex-arm-usb-tiny-h.cfg; source /gap_sdk/configs/ai_deck.sh; cd /module/;  make all image flash'
